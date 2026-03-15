@@ -51,6 +51,15 @@ class Menu:
     def filter_by_category(self, category: str) -> list[MenuItem]:
         return [item for item in self.items if item.category == category]
 
+    def sort_by_popularity(self) -> list[MenuItem]:
+        return sorted(self.items, key=lambda item: item.popularity_rating, reverse=True)
+
+    def sort_by_price(self) -> list[MenuItem]:
+        return sorted(self.items, key=lambda item: item.price)
+
+    def get_categories(self) -> list[str]:
+        return sorted({item.category for item in self.items})
+
 
 class Order:
     def __init__(
@@ -63,3 +72,10 @@ class Order:
 
     def compute_total(self) -> float:
         return float(sum(item.price for item in self.selected_items))
+
+    def add_item(self, item: MenuItem) -> None:
+        self.selected_items.append(item)
+
+    def remove_item(self, item: MenuItem) -> None:
+        if item in self.selected_items:
+            self.selected_items.remove(item)
